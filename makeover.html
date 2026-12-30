@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MakeOver27 | A clear way to shop online</title>
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --bg-white: #ffffff;
+      --bg-soft: #faf8f7;
+      --text-charcoal: #222222;
+      --text-muted: #666666;
+      --accent-maroon: #7b2434;
+      --accent-maroon-dark: #5c1926;
+      --accent-rosegold: #c69c8e;
+      --border-light: #e8e4e2;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.08);
+      --radius: 8px;
+      --transition: all 0.25s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       2. HEADER & NAVIGATION
+       ========================================================================== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--accent-maroon);
+      line-height: 1.1;
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 360px;
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-light);
+      border-radius: 50px;
+      padding: 0.45rem 1rem;
+      background-color: var(--bg-soft);
+      transition: var(--transition);
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--accent-rosegold);
+      background-color: var(--bg-white);
+      box-shadow: 0 0 0 3px rgba(198, 156, 142, 0.18);
+    }
+
+    .search-bar input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 0.9rem;
+      color: var(--text-charcoal);
+    }
+
+    .search-bar span {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-right: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-charcoal);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-maroon);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .cart-btn {
+      position: relative;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 50px;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-charcoal);
+      transition: var(--transition);
+    }
+
+    .cart-btn:hover {
+      border-color: var(--accent-maroon);
+      color: var(--accent-maroon);
+    }
+
+    .cart-badge {
+      background-color: var(--accent-maroon);
+      color: var(--bg-white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-charcoal);
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(135deg, #fdfafa 0%, #f5ecea 55%, #efe1dd 100%);
+      border-bottom: 1px solid var(--border-light);
+      padding: 5.5rem 0;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-maroon);
+      border: 1px solid var(--accent-rosegold);
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.25rem;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: var(--text-charcoal);
+      letter-spacing: -0.5px;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p.tagline {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--accent-maroon);
+      color: var(--bg-white);
+      border: none;
+      padding: 0.9rem 2.2rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition);
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-maroon-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ==========================================================================
+       4. COLLECTIONS / FILTER BAR & PRODUCT GRID
+       ========================================================================== */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-charcoal);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      color: var(--text-charcoal);
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--accent-maroon);
+      border-color: var(--accent-maroon);
+      color: var(--bg-white);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-rosegold);
+    }
+
+    .product-visual {
+      height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--accent-maroon);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      border: 1px solid var(--accent-rosegold);
+    }
+
+    .visual-icon {
+      width: 68px;
+      height: 68px;
+      margin-bottom: 0.75rem;
+      opacity: 0.9;
+    }
+
+    .visual-label {
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-charcoal);
+      opacity: 0.75;
+      font-weight: 600;
+    }
+
+    .product-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-category {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent-rosegold);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .product-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-charcoal);
+      margin-bottom: 0.45rem;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-top: 1px solid var(--border-light);
+      padding-top: 1rem;
+    }
+
+    .product-price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-charcoal);
+    }
+
+    .btn-add {
+      background-color: var(--accent-maroon);
+      color: var(--bg-white);
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-add:hover {
+      background-color: var(--accent-maroon-dark);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      background-color: var(--bg-soft);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 2.5rem 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .trust-item h4 {
+      font-size: 1rem;
+      color: var(--accent-maroon);
+      margin-bottom: 0.25rem;
+    }
+
+    .trust-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. SHOPPING CART SIDEBAR MODAL
+       ========================================================================== */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .cart-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -460px;
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      background: var(--bg-white);
+      z-index: 210;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.12);
+      transition: right 0.3s ease;
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-header h3 {
+      font-size: 1.2rem;
+      color: var(--text-charcoal);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .close-btn:hover {
+      color: var(--accent-maroon);
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .cart-item-info h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .cart-item-price {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+    }
+
+    .qty-btn {
+      background: var(--bg-soft);
+      border: none;
+      width: 28px;
+      height: 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-charcoal);
+    }
+
+    .qty-btn:hover {
+      background: var(--border-light);
+    }
+
+    .qty-value {
+      padding: 0 0.7rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #a3333d;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--border-light);
+      padding: 1.25rem 1.5rem;
+      background-color: var(--bg-soft);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    /* Checkout Form Inside Cart */
+    .checkout-form {
+      display: none;
+      border-top: 1px solid var(--border-light);
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+
+    .checkout-form.active {
+      display: block;
+    }
+
+    .checkout-form h4 {
+      font-size: 0.95rem;
+      color: var(--accent-maroon);
+      margin-bottom: 0.75rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.75rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: var(--text-charcoal);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      outline: none;
+      background: var(--bg-white);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent-maroon);
+    }
+
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      background: var(--bg-white);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-block {
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-charcoal);
+      color: var(--bg-white);
+      padding: 0.7rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       6. FOOTER
+       ========================================================================== */
+    .footer {
+      background-color: #1f1d1d;
+      color: #f3efed;
+      padding: 3.5rem 0 1.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-brand {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent-rosegold);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer p {
+      font-size: 0.88rem;
+      color: #c9c3c0;
+    }
+
+    .footer h4 {
+      font-size: 0.95rem;
+      color: var(--bg-white);
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer ul li {
+      margin-bottom: 0.5rem;
+      font-size: 0.88rem;
+      color: #c9c3c0;
+    }
+
+    .footer ul a:hover {
+      color: var(--accent-rosegold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #353130;
+      padding-top: 1.25rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #9e9794;
+    }
+
+    /* ==========================================================================
+       7. RESPONSIVE MEDIA QUERIES
+       ========================================================================== */
+    @media (max-width: 860px) {
+      .search-bar {
+        order: 3;
+        max-width: 100%;
+        flex-basis: 100%;
+      }
+
+      .nav-links {
+        display: none;
+        order: 4;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border-light);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================= HEADER / NAVIGATION ======================= -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="brand">
+        <span class="brand-logo">MakeOver27</span>
+        <span class="brand-tagline">A clear way to shop online</span>
+      </a>
+
+      <div class="search-bar">
+        <span>&#128269;</span>
+        <input type="text" id="searchInput" placeholder="Search suits, kurtis, festive wear..." aria-label="Search products" />
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="openCartBtn" aria-label="Open shopping cart">
+          <span>&#128722; Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================= HERO SECTION ======================= -->
+  <section class="hero" id="home">
+    <div class="container">
+      <span class="hero-eyebrow">Curated Ethnic Fashion</span>
+      <h1>MakeOver27</h1>
+      <p class="tagline">A clear way to shop online</p>
+      <a href="#shop" class="btn-primary">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- ======================= COLLECTIONS & PRODUCT GRID ======================= -->
+  <section class="section" id="shop">
+    <div class="container">
+      <div class="section-header" id="collections">
+        <h2>Our Ethnic Collection</h2>
+        <p>Thoughtfully crafted straight suits, everyday kurtis, and graceful festive ensembles.</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" data-category="All">All</button>
+        <button<button class="filter-btn" data-category="Straight Suits">Straight Suits</button>
+        <button class="filter-btn" data-category="Kurtis">Kurtis</button>
+        <button class="filter-btn" data-category="Festive Wear">Festive Wear</button>
+      </div>
+
+      <!-- Dynamic Product Grid -->
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======================= TRUST STRIP ======================= -->
+  <section class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <h4>Transparent Pricing</h4>
+        <p>Clear INR pricing with no hidden checkout surprises.</p>
+      </div>
+      <div class="trust-item">
+        <h4>Easy Payments</h4>
+        <p>Pay securely via UPI / Razorpay or Cash on Delivery.</p>
+      </div>
+      <div class="trust-item">
+        <h4>Quality Fabrics</h4>
+        <p>Breathable cottons, chanderi blends, and fine embroidery.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">MakeOver27</div>
+          <p>A clear way to shop online. Discover timeless ethnic wear designed for comfort, grace, and everyday confidence.</p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop">Shop All</a></li>
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Details</h4>
+          <ul>
+            <li>Email: support@makeover27.in</li>
+            <li>Phone: +91 98765 43210</li>
+            <li>Location: Hyderabad, Telangana, India</li>
+            <li>Hours: Mon – Sat, 10:00 AM – 7:00 PM IST</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 MakeOver27. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================= SHOPPING CART SIDEBAR ======================= -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <h3>Your Shopping Bag</h3>
+      <button class="close-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="cart-body" id="cartBody">
+      <!-- Cart items injected here by JavaScript -->
+    </div>
+
+    <div class="cart-footer" id="cartFooter">
+      <div class="total-row">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+
+      <button class="btn-primary btn-block" id="proceedCheckoutBtn">Proceed to Checkout</button>
+
+      <!-- Checkout Form inside Cart Drawer -->
+      <form class="checkout-form" id="checkoutForm">
+        <h4>Delivery &amp; Payment Details</h4>
+        <div class="form-group">
+          <label for="custName">Full Name</label>
+          <input type="text" id="custName" required placeholder="e.g., Ananya Reddy" />
+        </div>
+        <div class="form-group">
+          <label for="custPhone">Phone Number</label>
+          <input type="tel" id="custPhone" required placeholder="10-digit mobile number" />
+        </div>
+        <div class="form-group">
+          <label for="custAddress">Shipping Address</label>
+          <textarea id="custAddress" rows="2" required placeholder="House no., street, city, pincode"></textarea>
+        </div>
+
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="Cash on Delivery" checked />
+            <span>Cash on Delivery (COD)</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="UPI / Razorpay" />
+            <span>UPI / Razorpay (Instant Mock Pay)</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-primary btn-block">Place Order</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast">Added to cart!</div>
+
+  <!-- ======================= JAVASCRIPT ======================= -->
+  <script>
+    /* --------------------------------------------------------------------------
+       1. PRODUCT DATA (6 Sample Ethnic Wear Products)
+       -------------------------------------------------------------------------- */
+    const products = [
+      {
+        id: 1,
+        name: "Maroon Zari Embroidered Straight Suit",
+        category: "Straight Suits",
+        price: 2499,
+        badge: "Bestseller",
+        desc: "Chanderi silk-blend straight kurta with delicate zari neckline, paired with matching trousers and sheer dupatta.",
+        bg: "linear-gradient(135deg, #f6e7e9 0%, #e7cfd4 100%)",
+        accent: "#7b2434"
+      },
+      {
+        id: 2,
+        name: "Rose-Gold Floral Cotton Kurti",
+        category: "Kurtis",
+        price: 999,
+        badge: "New Arrival",
+        desc: "Breathable pure cotton A-line kurti with subtle rose-gold block prints, ideal for workwear and casual outings.",
+        bg: "linear-gradient(135deg, #faf0ec 0%, #eed8d0 100%)",
+        accent: "#a97161"
+      },
+      {
+        id: 3,
+        name: "Ivory & Gold Festive Anarkali Set",
+        category: "Festive Wear",
+        price: 3899,
+        badge: "Festive Pick",
+        desc: "Floor-length flared Anarkali crafted with mirror-work accents and a gold-bordered organza dupatta.",
+        bg: "linear-gradient(135deg, #f9f6f0 0%, #ece3d1 100%)",
+        accent: "#8c6d46"
+      },
+      {
+        id: 4,
+        name: "Charcoal Mirror-Work Straight Suit",
+        category: "Straight Suits",
+        price: 2299,
+        badge: "Trending",
+        desc: "Contemporary charcoal black straight suit accented with hand-stitched silver thread and subtle mirror detailing.",
+        bg: "linear-gradient(135deg, #ececec 0%, #d8d5d5 100%)",
+        accent: "#333333"
+      },
+      {
+        id: 5,
+        name: "Blush Pink Chikankari Kurti",
+        category: "Kurtis",
+        price: 1299,
+        badge: "Classic",
+        desc: "Soft blush georgette kurti featuring timeless Lucknowi-inspired embroidery for effortless elegance.",
+        bg: "linear-gradient(135deg, #fcf0f2 0%, #f1dae0 100%)",
+        accent: "#9e4f62"
+      },
+      {
+        id: 6,
+        name: "Royal Wine Silk Festive Ensemble",
+        category: "Festive Wear",
+        price: 4499,
+        badge: "Limited",
+        desc: "Three-piece silk festive wear set with rich woven borders, straight palazzo pants, and embroidered stole.",
+        bg: "linear-gradient(135deg, #f2e5e8 0%, #dec5cc 100%)",
+        accent: "#5c1926"
+      }
+    ];
+
+    /* --------------------------------------------------------------------------
+       2. STATE MANAGEMENT
+       -------------------------------------------------------------------------- */
+    let cart = [];
+    let activeCategory = "All";
+    let searchQuery = "";
+
+    /* --------------------------------------------------------------------------
+       3. DOM REFERENCES
+       -------------------------------------------------------------------------- */
+    const productGrid = document.getElementById("productGrid");
+    const filterTabs = document.getElementById("filterTabs");
+    const searchInput = document.getElementById("searchInput");
+    const cartCount = document.getElementById("cartCount");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartBody = document.getElementById("cartBody");
+    const cartTotal = document.getElementById("cartTotal");
+    const proceedCheckoutBtn = document.getElementById("proceedCheckoutBtn");
+    const checkoutForm = document.getElementById("checkoutForm");
+    const toast = document.getElementById("toast");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    /* Format number in Indian Rupees */
+    function formatINR(amount) {
+      return "₹" + amount.toLocaleString("en-IN");
+    }
+
+    /* Show brief toast message */
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    /* --------------------------------------------------------------------------
+       4. RENDER PRODUCTS
+       -------------------------------------------------------------------------- */
+    function renderProducts() {
+      const filtered = products.filter((item) => {
+        const matchesCat = activeCategory === "All" || item.category === activeCategory;
+        const matchesSearch =
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.desc.toLowerCase().includes(searchQuery) ||
+          item.category.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML = `<div class="empty-state">No products found matching your search. Try another keyword or category.</div>`;
+        return;
+      }
+
+      productGrid.innerHTML = filtered
+        .map(
+          (product) => `
+        <article class="product-card">
+          <div class="product-visual" style="background: ${product.bg};">
+            <span class="product-badge">${product.badge}</span>
+            <svg class="visual-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M22 10L12 18L17 26L22 22V54H42V22L47 26L52 18L42 10L36 15C34 17 30 17 28 15L22 10Z" stroke="${product.accent}" stroke-width="2.5" stroke-linejoin="round" fill="rgba(255,255,255,0.45)"/>
+              <line x1="22" y1="32" x2="42" y2="32" stroke="${product.accent}" stroke-width="1.5" stroke-dasharray="3 3"/>
+            </svg>
+            <span class="visual-label">${product.category}</span>
+          </div>
+          <div class="product-body">
+            <div class="product-category">${product.category}</div>
+            <h3 class="product-title">${product.name}</h3>
+            <p class="product-desc">${product.desc}</p>
+            <div class="product-footer">
+              <span class="product-price">${formatINR(product.price)}</span>
+              <button class="btn-add" onclick="addToCart(${product.id})">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+      `
+        )
+        .join("");
+    }
+
+    /* --------------------------------------------------------------------------
+       5. CART OPERATIONS
+       -------------------------------------------------------------------------- */
+    function addToCart(productId) {
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const product = products.find((p) => p.id === productId);
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast("Added to your bag");
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find((i) => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter((i) => i.id !== productId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      cartCount.textContent = totalItems;
+      cartTotal.textContent = formatINR(totalPrice);
+
+      if (cart.length === 0) {
+        cartBody.innerHTML = `<div class="cart-empty">Your shopping bag is currently empty.<br/>Explore our ethnic wear collection to add items!</div>`;
+        proceedCheckoutBtn.style.display = "none";
+        checkoutForm.classList.remove("active");
+        return;
+      }
+
+      proceedCheckoutBtn.style.display = checkoutForm.classList.contains("active") ? "none" : "block";
+
+      cartBody.innerHTML = cart
+        .map(
+          (item) => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <div class="cart-item-price">${formatINR(item.price)} &times; ${item.qty} = <strong>${formatINR(item.price * item.qty)}</strong></div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)" aria-label="Decrease quantity">&minus;</button>
+              <span class="qty-value">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    /* Drawer Open / Close */
+    function openCart() {
+      cartDrawer.classList.add("open");
+      cartOverlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove("open");
+      cartOverlay.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    /* --------------------------------------------------------------------------
+       6. EVENT LISTENERS
+       -------------------------------------------------------------------------- */
+    openCartBtn.addEventListener("click", openCart);
+    closeCartBtn.addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", closeCart);
+
+    /* Category Filter Tabs */
+    filterTabs.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("filter-btn")) return;
+      document.querySelectorAll(".filter-btn").forEach((btn) => btn.classList.remove("active"));
+      e.target.classList.add("active");
+      activeCategory = e.target.dataset.category;
+      renderProducts();
+    });
+
+    /* Live Search */
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    /* Reveal Checkout Form */
+    proceedCheckoutBtn.addEventListener("click", () => {
+      if (cart.length === 0) return;
+      checkoutForm.classList.add("active");
+      proceedCheckoutBtn.style.display = "none";
+    });
+
+    /* Mock Checkout Submission */
+    checkoutForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const total = cartTotal.textContent;
+      const orderId = "M27-" + Math.floor(100000 + Math.random() * 900000);
+
+      alert(
+        `Order Confirmed! Thank you, ${name}.\n\n` +
+        `Order ID: ${orderId}\n` +
+        `Total Amount: ${total}\n` +
+        `Payment Method: ${payment}\n\n` +
+        `This is a mock confirmation for MakeOver27.`
+      );
+
+      cart = [];
+      checkoutForm.reset();
+      checkoutForm.classList.remove("active");
+      updateCartUI();
+      closeCart();
+    });
+
+    /* Mobile Navigation Toggle */
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    /* Initialize App */
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
